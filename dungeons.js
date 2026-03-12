@@ -1,5 +1,5 @@
 /*
-Orteil's sloppy Cookie Clicker dungeons
+Orteil's sloppy Hunkon Clicker dungeons
 
 Optimizations to do (not mentioning the dozens of missing features) :
 -use canvas instead
@@ -34,7 +34,7 @@ var LaunchDungeons=function()
 	new Game.DungeonType('Factory').
 	nameGenerator=function(){
 		var str='';
-		str+=Game.GetWord(choose(['secret','ruined','magical']))+' '+choose(['factory','factories','bakery','bakeries','confectionery','laboratory','research center','chocolate forge','chocolate foundry','manufactory','warehouse','machinery','works','bakeworks','workshop','assembly line']);
+		str+=Game.GetWord(choose(['secret','ruined','magical']))+' '+choose(['factory','factories','hunkonery','hunkoneries','confectionery','laboratory','research center','chocolate forge','chocolate foundry','manufactory','warehouse','machinery','works','bakeworks','workshop','assembly line']);
 		return str;
 	};
 	
@@ -130,27 +130,27 @@ var LaunchDungeons=function()
 		this.quotes={};
 		Game.Monsters[this.name]=this;
 	}
-	var basicLoot={cookies:{min:1,max:5,prob:0.5}};
-	var goodLoot={cookies:{min:3,max:8,prob:1},gear:{prob:0.05}};
+	var basicLoot={hunkons:{min:1,max:5,prob:0.5}};
+	var goodLoot={hunkons:{min:3,max:8,prob:1},gear:{prob:0.05}};
 	var bossLoot={gear:{prob:1}};
-	var chestLoot={cookies:{min:2,max:20,prob:1},gear:{prob:0.1}};
-	var bossLoot={cookies:{min:10,max:50,prob:1},gear:{prob:0.2}};
+	var chestLoot={hunkons:{min:2,max:20,prob:1},gear:{prob:0.1}};
+	var bossLoot={hunkons:{min:10,max:50,prob:1},gear:{prob:0.2}};
 	
 	//general monsters
 	new Game.Monster('Doughling','doughling',[0,0],1,{hp:5,might:2,guard:2,speed:6,dodge:6,rarity:0.7},basicLoot);
 	new Game.Monster('Elder doughling','elderDoughling',[1,0],7,{hp:20,might:7,guard:7,speed:4,dodge:4,rarity:0.7},goodLoot);
-	new Game.Monster('Angry sentient cookie','angrySentientCookie',[5,0],5,{hp:16,might:8,guard:4,speed:5,dodge:5,rarity:1},basicLoot);
-	new Game.Monster('Baby sentient cookie','babySentientCookie',[4,0],1,{hp:3,might:1,guard:1,speed:7,dodge:7,rarity:1},basicLoot);
-	new Game.Monster('Burnt sentient cookie','burntSentientCookie',[6,0],5,{hp:16,might:12,guard:2,speed:3,dodge:2,rarity:0.2},basicLoot);
-	new Game.Monster('Raw sentient cookie','rawSentientCookie',[5,0],5,{hp:16,might:6,guard:4,speed:7,dodge:7,rarity:0.2},basicLoot);
-	new Game.Monster('Sugar bunny','sugarBunny',[8,0],5,{hp:10,might:3,guard:8,speed:12,dodge:9,rarity:0.001},{cookies:{min:1000,max:10000}});
+	new Game.Monster('Angry sentient hunkon','angrySentientCookie',[5,0],5,{hp:16,might:8,guard:4,speed:5,dodge:5,rarity:1},basicLoot);
+	new Game.Monster('Baby sentient hunkon','babySentientCookie',[4,0],1,{hp:3,might:1,guard:1,speed:7,dodge:7,rarity:1},basicLoot);
+	new Game.Monster('Burnt sentient hunkon','burntSentientCookie',[6,0],5,{hp:16,might:12,guard:2,speed:3,dodge:2,rarity:0.2},basicLoot);
+	new Game.Monster('Raw sentient hunkon','rawSentientCookie',[5,0],5,{hp:16,might:6,guard:4,speed:7,dodge:7,rarity:0.2},basicLoot);
+	new Game.Monster('Sugar bunny','sugarBunny',[8,0],5,{hp:10,might:3,guard:8,speed:12,dodge:9,rarity:0.001},{hunkons:{min:1000,max:10000}});
 	Game.Monsters['Sugar bunny'].onKill=function(){Game.Win('Follow the white rabbit');};Game.Monsters['Sugar bunny'].AI='flee';
 	
 	//factory monsters
 	new Game.Monster('Crazed kneader','crazedKneader',[0,2],6,{hp:18,might:6,guard:8,speed:3,dodge:2,rarity:0.5},goodLoot);
 	new Game.Monster('Crazed chip-spurter','crazedDoughSpurter',[0,2],6,{hp:15,might:6,guard:8,speed:5,dodge:3,rarity:0.5},goodLoot);
 	new Game.Monster('Alarm bot','alarmTurret',[3,2],2,{hp:6,might:3,guard:5,speed:8,dodge:8,rarity:0.5},basicLoot);
-	new Game.Monster('Chirpy','chirpy',[4,2],3,{hp:7,might:4,guard:6,speed:9,dodge:9,rarity:0.01},{cookies:{min:500,max:5000}});
+	new Game.Monster('Chirpy','chirpy',[4,2],3,{hp:7,might:4,guard:6,speed:9,dodge:9,rarity:0.01},{hunkons:{min:500,max:5000}});
 	Game.Monsters['Chirpy'].onKill=function(){Game.Win('Chirped out');};Game.Monsters['Chirpy'].quotes={fight:'oh, hello <3'};
 	new Game.Monster('Disgruntled worker','disgruntledWorker',[1,2],4,{hp:14,might:5,guard:5,speed:6,dodge:4,rarity:0.6},basicLoot);
 	new Game.Monster('Disgruntled overseer','disgruntledOverseer',[1,2],7,{hp:22,might:7,guard:5,speed:6,dodge:4,rarity:0.5},basicLoot);
@@ -238,7 +238,7 @@ var LaunchDungeons=function()
 					var value=Math.round(Math.pow(Math.random(),6)*(10+this.dungeon.level));
 					if (value>0)
 					{
-						var entity=this.dungeon.AddEntity('item','cookies',this.x,this.y);
+						var entity=this.dungeon.AddEntity('item','hunkons',this.x,this.y);
 						entity.value=value;
 					}
 				}
@@ -262,7 +262,7 @@ var LaunchDungeons=function()
 		{
 			var name='?';
 			if (this.subtype=='random') name='clutter'; else name=this.subtype;
-			if (this.type=='item' && this.subtype=='cookies' && this.value>0)
+			if (this.type=='item' && this.subtype=='hunkons' && this.value>0)
 			{
 				if (this.value<2) this.pic=[0,5];
 				else if (this.value<3) this.pic=[1,5];
@@ -444,10 +444,10 @@ var LaunchDungeons=function()
 						{
 							var loot=Game.Monsters[this.subtype].loot;
 							if (loot.gear && (!loot.gear.prob || Math.random()<loot.gear.prob)) {}//drop gear
-							if (loot.cookies && (!loot.cookies.prob || Math.random()<loot.cookies.prob))
+							if (loot.hunkons && (!loot.hunkons.prob || Math.random()<loot.hunkons.prob))
 							{
-								var entity=this.dungeon.AddEntity('item','cookies',this.x,this.y);//drop cookies
-								entity.value=Math.round(loot.cookies.min+Math.random()*(loot.cookies.max-loot.cookies.min));
+								var entity=this.dungeon.AddEntity('item','hunkons',this.x,this.y);//drop hunkons
+								entity.value=Math.round(loot.hunkons.min+Math.random()*(loot.hunkons.max-loot.hunkons.min));
 							}
 						}
 						if (this.onKill) this.onKill();
@@ -481,18 +481,18 @@ var LaunchDungeons=function()
 				this.targets=[];
 			}
 			if ((this.type=='hero' || this.type=='monster') && this.fighting==0 && this.stats.hp<this.stats.hpm) this.stats.hp++;//heal up
-			if (this.type=='hero')//collect items and cookies
+			if (this.type=='hero')//collect items and hunkons
 			{
 				var entities=this.dungeon.GetEntities(this.x,this.y);
 				for (var i in entities)
 				{
-					if (entities[i].type=='item' && entities[i].subtype=='cookies')
+					if (entities[i].type=='item' && entities[i].subtype=='hunkons')
 					{
 						var entity=entities[i];
 						var value=Math.ceil(entity.value*Game.Objects[this.dungeon.type].amount*50*(1+Math.random()*((this.stats.luck)/20)));//temporary; scale with matching building CpS later
 						if (value>0)
 						{
-							this.dungeon.Log('<span style="color:#9f9;">Found <b>'+Beautify(value)+'</b> cookie'+(value==1?'':'s')+'!</span>');
+							this.dungeon.Log('<span style="color:#9f9;">Found <b>'+Beautify(value)+'</b> hunkon'+(value==1?'':'s')+'!</span>');
 							this.dungeon.cookiesMadeThisRun+=value;
 							Game.Earn(value);
 						}
@@ -690,7 +690,7 @@ var LaunchDungeons=function()
 			/*
 			var tile=this.map.getBestSpotInRoom(this.map.getRoom(this.map.exit[0],this.map.exit[1]));
 			var entity=this.AddEntity('special','upgrade',tile.x,tile.y);
-			entity.value='Dungeon cookie upgrade';
+			entity.value='Dungeon hunkon upgrade';
 			this.map.removeFreeTile(tile.x,tile.y);
 			for (var i=0;i<Math.floor(Math.pow(Math.random(),2)*3);i++)
 			{
@@ -699,7 +699,7 @@ var LaunchDungeons=function()
 				{
 					var tile=this.map.getBestSpotInRoom(room);
 					var entity=this.AddEntity('special','upgrade',tile.x,tile.y);
-					entity.value='Dungeon cookie upgrade';
+					entity.value='Dungeon hunkon upgrade';
 					this.map.removeFreeTile(tile.x,tile.y);
 				}
 			}*/
@@ -733,7 +733,7 @@ var LaunchDungeons=function()
 							var value=Math.round(Math.pow(Math.random(),6)*(10+this.level));
 							if (value>0)
 							{
-								var entity=this.AddEntity('item','cookies',tile[0],tile[1]);//random cookies
+								var entity=this.AddEntity('item','hunkons',tile[0],tile[1]);//random hunkons
 								entity.value=value;
 							}
 						}
@@ -834,7 +834,7 @@ var LaunchDungeons=function()
 		}
 		this.FailLevel=function()
 		{
-			this.Log('Cookies made this run : '+Beautify(this.cookiesMadeThisRun)+' | Monsters defeated this run : '+Beautify(this.monstersKilledThisRun));
+			this.Log('Hunkons made this run : '+Beautify(this.cookiesMadeThisRun)+' | Monsters defeated this run : '+Beautify(this.monstersKilledThisRun));
 			this.cookiesMadeThisRun=0;
 			this.monstersKilledThisRun=0;
 			this.level=0;
@@ -1059,7 +1059,7 @@ var LaunchDungeons=function()
 		'greeting':'Hello there!|I\'m ready!|Where are we going today?|Adventure!',
 		'win':'Take that!|Hah!|That\'s right.',
 		'entrance':'Chipping in!|Welp, here goes nothing!|I wonder what I\'ll find!|Hey, this place is new!|This place seems familiar.|Let\'s make it happen.',
-		'completion':'I\'m one smart cookie.|Oh yeah!|Let\'s explore some more!|That was easy!|That sure was fun!|I\'m not lost, am I?|More exploring? Sure, why not!',
+		'completion':'I\'m one smart hunkon.|Oh yeah!|Let\'s explore some more!|That was easy!|That sure was fun!|I\'m not lost, am I?|More exploring? Sure, why not!',
 		'defeat':'B-better luck next time.|That really hurt!|I yield! I yield!|That went badly.|No half-baked excuses next time.|I think I scraped my knee!|Owie.|Woopsie!',
 		'win against Sentient Furnace':'The irony, it burns! (...it\'s funny because it was burning. And made of iron. ...Moving on.)',
 		'win against Ascended Baking Pod':'Where is your pod now?|That was disturbing.'
@@ -1099,7 +1099,7 @@ var LaunchDungeons=function()
 		'greeting':'H-hey.|Oh, uh, h-hi there.|C-can I join?',
 		'win':'Th-that looks like it hurt... awesome...|D-did I do that?|N-neat... there\'s pieces everywhere.',
 		'entrance':'Alright, let\'s do this!|I-if I really have to.|I-in there? By myself?|...won\'t you come with me this time?|H-here I go!',
-		'completion':'Oh... oh my.|That\'s... I uh, I\'m glad.|Y-yeah that was real easy. Piece of pie!|T-too easy, right?|S-so many cookies...|Ooh? F-fascinating.',
+		'completion':'Oh... oh my.|That\'s... I uh, I\'m glad.|Y-yeah that was real easy. Piece of pie!|T-too easy, right?|S-so many hunkons...|Ooh? F-fascinating.',
 		'defeat':'I-if you can\'t beat them... join them.|I-it\'s because I stutter, isn\'t it?|W-well that\'s just no good at all.|I, uh, I meant for that to happen.|H-how embarrassing.',
 		'meet Ascended Baking Pod':'W-whoah... it\'s... magnificent...',
 		'win against Ascended Baking Pod':'I\'m sorry, buddy.|I... I think I hurt it...|Oh no... I-I think I broke it...'
