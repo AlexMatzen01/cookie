@@ -1310,7 +1310,7 @@ q:after
 	top:0px;
 	background-repeat:repeat-x;
 }
-#cookies
+#hunkons
 {
 	position:absolute;
 	left:0px;
@@ -2906,9 +2906,9 @@ p
 }
 
 
-#sectionMiddle,#sectionRight,#cookies,#bakeryNameAnchor,#backgroundCanvas,.separatorRight,.separatorLeft
+#sectionMiddle,#sectionRight,#hunkons,#bakeryNameAnchor,#backgroundCanvas,.separatorRight,.separatorLeft
 {transition:opacity 1s;}
-.ascendIntro #sectionMiddle,.ascendIntro #sectionRight,.ascendIntro #cookies,.ascendIntro #bakeryNameAnchor,.ascendIntro #backgroundCanvas,.ascendIntro .separatorRight,.ascendIntro .separatorLeft,.reincarnating #sectionMiddle,.reincarnating #sectionRight,.reincarnating #cookies,.reincarnating #bakeryNameAnchor,.reincarnating #backgroundCanvas,.reincarnating .separatorRight,.reincarnating .separatorLeft
+.ascendIntro #sectionMiddle,.ascendIntro #sectionRight,.ascendIntro #hunkons,.ascendIntro #bakeryNameAnchor,.ascendIntro #backgroundCanvas,.ascendIntro .separatorRight,.ascendIntro .separatorLeft,.reincarnating #sectionMiddle,.reincarnating #sectionRight,.reincarnating #hunkons,.reincarnating #bakeryNameAnchor,.reincarnating #backgroundCanvas,.reincarnating .separatorRight,.reincarnating .separatorLeft
 {opacity:0;}
 #game.ascendIntro,#ascend
 {
@@ -3043,7 +3043,7 @@ p
 {width:100%;}
 #sectionMiddle,#sectionRight,#leftBeam,#rightBeam
 {display:none;}
-#cookies,#bakeryName
+#hunkons,#bakeryName
 {background:transparent;}
 */
 
